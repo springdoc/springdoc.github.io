@@ -316,6 +316,11 @@
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Boolean</code>. To disable deriving the <code>required</code> properties of <code>kotlinx.serialization</code> <code>@Serializable</code> classes, when <code>jackson-module-kotlin</code> is absent. Since <code>v3.2.1</code>.</p></td>
 </tr>
 <tr>
+<td class="tableblock halign-left valign-top"><p class="tableblock">springdoc.model-converters.kotlin-request-schema-customizer.enabled</p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>true</code></p></td>
+<td class="tableblock halign-left valign-top"><p class="tableblock"><code>Boolean</code>. To disable documenting the Kotlin properties with a default value as optional on the request side only, with a copy named with the <code>Request</code> suffix for the schemas used in both directions. Since <code>v3.3.0</code>.</p></td>
+</tr>
+<tr>
 <td class="tableblock halign-left valign-top"><p class="tableblock">springdoc.model-converters.java-nullable-property-customizer.enabled</p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>false</code></p></td>
 <td class="tableblock halign-left valign-top"><p class="tableblock"><code>Boolean</code>. To mark the schema properties of Java models annotated with <code>@Nullable</code> (JSpecify, Spring, JSR-305) as nullable, including <code>$ref</code> properties, without changing the shared component schema. Since <code>v3.2.0</code>.</p></td>
@@ -567,7 +572,7 @@ The MCP endpoints (<code>/mcp</code>, <code>/mcp-ui</code> and <code>/api/mcp-ad
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-11-20 21:25:52 +0100
+Last updated 2026-12-12 20:05:52 +0100
 </div>
 </div>
 </div>
