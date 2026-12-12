@@ -974,6 +974,33 @@ private Schema getFieldSchemaWithDifferentDescription(Class className, String de
 
 include::{docdir}/_ad-in-article.adoc[]
 
+=== Why do I get a schema with a `Request` suffix for my Kotlin class?
+A Kotlin property with a default value is optional in a request, as the default is applied when the client leaves it out, but it is always present in a response, as the default is applied when the object is built. Since `v3.3.0`, springdoc-openapi documents both directions:
+
+* a schema used only in requests does not list these properties in `required`;
+* a schema used only in responses lists them in `required`;
+* a schema used in both directions lists them in `required`, and a copy named with the `Request` suffix, without them, is used by the request bodies and parameters. A schema that references such a schema also gets a `Request` copy, so that the request side only references request copies.
+
+For example, with the following controller, `POST /items` reads an `ItemRequest`, where only `id` is required, and returns an `Item`, where `id` and `count` are required:
+
+[source,kotlin]
+----
+data class Item(val id: String, val count: Int = 1)
+
+@RestController
+class ItemController {
+
+	@PostMapping("/items")
+	fun create(@RequestBody item: Item): Item = item
+}
+----
+
+* A property annotated with `@Schema(requiredMode = Schema.RequiredMode.REQUIRED)` stays required in both directions.
+* If a schema named `ItemRequest` already exists, the copy is named `ItemRequest1`.
+* Set `springdoc.model-converters.kotlin-request-schema-customizer.enabled=false` to use a single schema per class, as before `v3.3.0`.
+
+NOTE: This applies to the classes handled by `jackson-module-kotlin`. With `kotlinx.serialization`, a property with a default value is not written by default (`encodeDefaults = false`), so it is optional in both directions.
+
 === How can I use another swagger-ui version?
 Override the version of the `org.webjars:swagger-ui` dependency, for example in the `dependencyManagement` section of your Maven build. Since `v3.2.1`, springdoc-openapi serves the swagger-ui version found on the classpath. With older versions, also set `springdoc.swagger-ui.version` to the same version, or the swagger-ui resources answer 404.
 
