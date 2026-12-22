@@ -119,16 +119,17 @@
 <li><a href="#spring-webflux-support">3.3. Spring WebFlux support</a></li>
 <li><a href="#swagger-ui-support">3.4. Swagger-UI support</a></li>
 <li><a href="#scalar-support">3.5. Scalar support</a></li>
-<li><a href="#mcp-support">3.6. MCP support</a></li>
-<li><a href="#spring-hateoas-support">3.7. Spring Hateoas support</a></li>
-<li><a href="#spring-data-rest-support">3.8. Spring Data Rest support</a></li>
-<li><a href="#spring-security-support">3.9. Spring Security support</a></li>
-<li><a href="#actuator-support">3.10. Actuator support</a></li>
-<li><a href="#spring-cloud-function-web-support">3.11. Spring Cloud Function Web support</a></li>
-<li><a href="#kotlin-support">3.12. Kotlin support</a></li>
-<li><a href="#groovy-support">3.13. Groovy support</a></li>
-<li><a href="#javadoc-support">3.14. Javadoc support</a></li>
-<li><a href="#springdoc-openapi-bom">3.15. Springdoc-openapi BOM</a></li>
+<li><a href="#rapidoc-support">3.6. RapiDoc support</a></li>
+<li><a href="#mcp-support">3.7. MCP support</a></li>
+<li><a href="#spring-hateoas-support">3.8. Spring Hateoas support</a></li>
+<li><a href="#spring-data-rest-support">3.9. Spring Data Rest support</a></li>
+<li><a href="#spring-security-support">3.10. Spring Security support</a></li>
+<li><a href="#actuator-support">3.11. Actuator support</a></li>
+<li><a href="#spring-cloud-function-web-support">3.12. Spring Cloud Function Web support</a></li>
+<li><a href="#kotlin-support">3.13. Kotlin support</a></li>
+<li><a href="#groovy-support">3.14. Groovy support</a></li>
+<li><a href="#javadoc-support">3.15. Javadoc support</a></li>
+<li><a href="#springdoc-openapi-bom">3.16. Springdoc-openapi BOM</a></li>
 </ul>
 </li>
 <li><a href="#features">4. Springdoc-openapi Features</a>
@@ -727,7 +728,25 @@ Only the springdoc Scalar starters replace Scalar&#8217;s own Spring Boot integr
 </script>
 </div>
 <div class="sect2">
-<h3 id="mcp-support"><a class="anchor" href="#mcp-support"></a>3.6. MCP support</h3>
+<h3 id="rapidoc-support"><a class="anchor" href="#rapidoc-support"></a>3.6. RapiDoc support</h3>
+<div class="paragraph">
+<p><a href="https://rapidocweb.com/">RapiDoc</a> can render the OpenAPI description served by <code>springdoc-openapi</code>, through the <code>rapidoc-spring-boot-starter</code> maintained by the RapiDoc project. It is not part of <code>springdoc-openapi</code>: it reads <code>springdoc.api-docs.path</code>, so the page points at the document served by <code>springdoc-openapi</code>, and works next to the <code>springdoc-openapi</code> starters, on Web MVC and WebFlux.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">   &lt;dependency&gt;
+      &lt;groupId&gt;com.rapidocui&lt;/groupId&gt;
+      &lt;artifactId&gt;rapidoc-spring-boot-starter&lt;/artifactId&gt;
+      &lt;version&gt;0.1.0&lt;/version&gt;
+   &lt;/dependency&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>See the <a href="https://github.com/rapi-doc/RapiDoc">RapiDoc project</a> for its configuration.</p>
+</div>
+</div>
+<div class="sect2">
+<h3 id="mcp-support"><a class="anchor" href="#mcp-support"></a>3.7. MCP support</h3>
 <div class="paragraph">
 <p><code>springdoc-openapi</code> provides MCP (Model Context Protocol) integration modules that automatically expose your REST API endpoints as AI tools. For detailed usage and configuration, see the <a href="#mcp">MCP Support</a> section.</p>
 </div>
@@ -765,7 +784,7 @@ Only the springdoc Scalar starters replace Scalar&#8217;s own Spring Boot integr
 </div>
 </div>
 <div class="sect2">
-<h3 id="spring-hateoas-support"><a class="anchor" href="#spring-hateoas-support"></a>3.7. Spring Hateoas support</h3>
+<h3 id="spring-hateoas-support"><a class="anchor" href="#spring-hateoas-support"></a>3.8. Spring Hateoas support</h3>
 <div class="paragraph">
 <p>The support for Spring Hateoas is available using the dependency springdoc-openapi-hateoas.</p>
 </div>
@@ -784,7 +803,7 @@ Only the springdoc Scalar starters replace Scalar&#8217;s own Spring Boot integr
 </div>
 </div>
 <div class="sect2">
-<h3 id="spring-data-rest-support"><a class="anchor" href="#spring-data-rest-support"></a>3.8. Spring Data Rest support</h3>
+<h3 id="spring-data-rest-support"><a class="anchor" href="#spring-data-rest-support"></a>3.9. Spring Data Rest support</h3>
 <div class="paragraph">
 <p><code>springdoc-openapi</code> project supports <code>spring-boot-starter-data-rest</code> types like: <code>@RepositoryRestResource</code> and <code>QuerydslPredicate</code> annotations.</p>
 </div>
@@ -803,7 +822,7 @@ Only the springdoc Scalar starters replace Scalar&#8217;s own Spring Boot integr
 </div>
 </div>
 <div class="sect2">
-<h3 id="spring-security-support"><a class="anchor" href="#spring-security-support"></a>3.9. Spring Security support</h3>
+<h3 id="spring-security-support"><a class="anchor" href="#spring-security-support"></a>3.10. Spring Security support</h3>
 <div class="paragraph">
 <p><code>springdoc-openapi</code> helps ignoring @AuthenticationPrincipal type in case it is used on REST Controllers.</p>
 </div>
@@ -825,7 +844,7 @@ Only the springdoc Scalar starters replace Scalar&#8217;s own Spring Boot integr
 </div>
 </div>
 <div class="sect2">
-<h3 id="actuator-support"><a class="anchor" href="#actuator-support"></a>3.10. Actuator support</h3>
+<h3 id="actuator-support"><a class="anchor" href="#actuator-support"></a>3.11. Actuator support</h3>
 <div class="ulist">
 <ul>
 <li>
@@ -989,7 +1008,7 @@ If you want to reach the actuator endpoints for this case (different port from y
 </div>
 </div>
 <div class="sect2">
-<h3 id="spring-cloud-function-web-support"><a class="anchor" href="#spring-cloud-function-web-support"></a>3.11. Spring Cloud Function Web support</h3>
+<h3 id="spring-cloud-function-web-support"><a class="anchor" href="#spring-cloud-function-web-support"></a>3.12. Spring Cloud Function Web support</h3>
 <div class="paragraph">
 <p><code>spring-cloud-function-web</code> exposes Java Function as REST endpoint automatically.
 * Since version <code>v1.6.3</code>, the support of functional endpoints has been added.</p>
@@ -1093,7 +1112,7 @@ public Function&lt;Flux&lt;String&gt;, Flux&lt;String&gt;&gt; lowercase() {
 </script>
 </div>
 <div class="sect2">
-<h3 id="kotlin-support"><a class="anchor" href="#kotlin-support"></a>3.12. Kotlin support</h3>
+<h3 id="kotlin-support"><a class="anchor" href="#kotlin-support"></a>3.13. Kotlin support</h3>
 <div class="paragraph">
 <p><code>springdoc-openapi</code> supports Kotlin types.</p>
 </div>
@@ -1156,7 +1175,7 @@ Since <code>v3.3.0</code>, a Kotlin property with a default value is optional on
 </div>
 </div>
 <div class="sect2">
-<h3 id="groovy-support"><a class="anchor" href="#groovy-support"></a>3.13. Groovy support</h3>
+<h3 id="groovy-support"><a class="anchor" href="#groovy-support"></a>3.14. Groovy support</h3>
 <div class="paragraph">
 <p>The projects that use <code>Groovy</code> should use:</p>
 </div>
@@ -1172,7 +1191,7 @@ Since <code>v3.3.0</code>, a Kotlin property with a default value is optional on
 </div>
 </div>
 <div class="sect2">
-<h3 id="javadoc-support"><a class="anchor" href="#javadoc-support"></a>3.14. Javadoc support</h3>
+<h3 id="javadoc-support"><a class="anchor" href="#javadoc-support"></a>3.15. Javadoc support</h3>
 <div class="paragraph">
 <p><code>springdoc-openapi</code> can introspect <code>Javadoc</code> annotations and comments:</p>
 </div>
@@ -1258,7 +1277,7 @@ If both a swagger-annotation description and a javadoc comment are present. The 
 </div>
 </div>
 <div class="sect2">
-<h3 id="springdoc-openapi-bom"><a class="anchor" href="#springdoc-openapi-bom"></a>3.15. Springdoc-openapi BOM</h3>
+<h3 id="springdoc-openapi-bom"><a class="anchor" href="#springdoc-openapi-bom"></a>3.16. Springdoc-openapi BOM</h3>
 <div class="paragraph">
 <p>Starting from version <code>v2.8.7</code>, <code>springdoc-openapi</code> provides a BOM (Bill of Materials) to manage the dependencies of the project.
 You can declare it in your project as follows:</p>

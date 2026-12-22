@@ -126,6 +126,7 @@
 <li><a href="#_spring_webflux_support">Spring WebFlux support</a></li>
 <li><a href="#_swagger_ui_support">Swagger-UI support</a></li>
 <li><a href="#_scalar_support">Scalar support</a></li>
+<li><a href="#_rapidoc_support">RapiDoc support</a></li>
 <li><a href="#_mcp_support">MCP support</a></li>
 <li><a href="#_spring_hateoas_support">Spring Hateoas support</a></li>
 <li><a href="#_spring_data_rest_support">Spring Data Rest support</a></li>
@@ -380,6 +381,24 @@ Only the springdoc Scalar starters replace Scalar&#8217;s own Spring Boot integr
 <script>
      (adsbygoogle = window.adsbygoogle || []).push({});
 </script>
+</div>
+<div class="sect2">
+<h3 id="_rapidoc_support"><a class="anchor" href="#_rapidoc_support"></a>RapiDoc support</h3>
+<div class="paragraph">
+<p><a href="https://rapidocweb.com/">RapiDoc</a> can render the OpenAPI description served by <code>springdoc-openapi</code>, through the <code>rapidoc-spring-boot-starter</code> maintained by the RapiDoc project. It is not part of <code>springdoc-openapi</code>: it reads <code>springdoc.api-docs.path</code>, so the page points at the document served by <code>springdoc-openapi</code>, and works next to the <code>springdoc-openapi</code> starters, on Web MVC and WebFlux.</p>
+</div>
+<div class="listingblock">
+<div class="content">
+<pre class="highlight"><code class="language-xml" data-lang="xml">   &lt;dependency&gt;
+      &lt;groupId&gt;com.rapidocui&lt;/groupId&gt;
+      &lt;artifactId&gt;rapidoc-spring-boot-starter&lt;/artifactId&gt;
+      &lt;version&gt;0.1.0&lt;/version&gt;
+   &lt;/dependency&gt;</code></pre>
+</div>
+</div>
+<div class="paragraph">
+<p>See the <a href="https://github.com/rapi-doc/RapiDoc">RapiDoc project</a> for its configuration.</p>
+</div>
 </div>
 <div class="sect2">
 <h3 id="_mcp_support"><a class="anchor" href="#_mcp_support"></a>MCP support</h3>
@@ -939,7 +958,7 @@ You can declare it in your project as follows:</p>
 </div>
 <div id="footer">
 <div id="footer-text">
-Last updated 2026-12-12 20:06:45 +0100
+Last updated 2026-12-22 22:43:23 +0200
 </div>
 </div>
 </div>
