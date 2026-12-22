@@ -130,6 +130,21 @@ NOTE: Only the springdoc Scalar starters replace Scalar's own Spring Boot integr
 
 include::{docdir}/_ad-in-article.adoc[]
 
+=== RapiDoc support
+
+link:https://rapidocweb.com/[RapiDoc] can render the OpenAPI description served by `springdoc-openapi`, through the `rapidoc-spring-boot-starter` maintained by the RapiDoc project. It is not part of `springdoc-openapi`: it reads `springdoc.api-docs.path`, so the page points at the document served by `springdoc-openapi`, and works next to the `springdoc-openapi` starters, on Web MVC and WebFlux.
+
+[source,xml,subs="attributes+"]
+----
+   <dependency>
+      <groupId>com.rapidocui</groupId>
+      <artifactId>rapidoc-spring-boot-starter</artifactId>
+      <version>0.1.0</version>
+   </dependency>
+----
+
+See the link:https://github.com/rapi-doc/RapiDoc[RapiDoc project] for its configuration.
+
 === MCP support
 
 `springdoc-openapi` provides MCP (Model Context Protocol) integration modules that automatically expose your REST API endpoints as AI tools. For detailed usage and configuration, see the <<mcp>> section.
